@@ -45,7 +45,6 @@ button{border:0;border-radius:10px;padding:12px 18px;font:700 15px inherit;curso
   <div class="question" id="question"></div>
   <div id="options"></div>
   <div class="nav"><button class="secondary" id="prev">Назад</button><button id="next">Далее</button></div>
-  <div class="actions"><button class="secondary" id="finish">Завершить экзамен</button></div>
 </section>
 
 <section class="card hidden" id="results">
@@ -94,7 +93,6 @@ function reportText(){const r=window.examReport;return `**FIB — Результ
 $('begin').addEventListener('click',start);
 $('prev').addEventListener('click',()=>{if(index>0){index--;render()}});
 $('next').addEventListener('click',()=>{if(index<questions.length-1){index++;render()}else finish()});
-$('finish').addEventListener('click',()=>finish());
 $('copyReport').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(reportText());$('copyReport').textContent='Отчёт скопирован!'}catch(e){prompt('Скопируйте отчёт:',reportText())}});
 $('retry').addEventListener('click',()=>{clearInterval(ticker);$('results').classList.add('hidden');$('start').classList.remove('hidden');$('candidate').value=candidate.name;$('sid').value=candidate.sid});
 
